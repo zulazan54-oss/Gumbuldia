@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة المسلسل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  body {
+    font-family: 'Cairo', sans-serif;
+    margin: 0; background: #000; color: #fff; transition: opacity 0.5s;
+  }
+  .banner { 
+    position: relative; width: 100%; height: 400px;
+    background: url('https://iili.io/FZe3PZg.jpg') center/cover no-repeat;
+    display: flex; flex-direction: column; padding: 40px 60px 0 60px; 
+  }
+  .banner-title { font-family: 'Luckiest Guy', cursive; font-size: 1.3rem; color: #fff; margin: 0 0 6px 0; text-shadow: 2px 2px 5px rgba(0,0,0,0.7);}
+  .banner-description { font-family: 'Tajawal', sans-serif; font-size: 0.85rem; line-height: 1.3; margin: 20px 60px; text-align: right;}
+  .seasons-container { display: flex; gap: 15px; padding: 20px 60px; overflow-x: auto; }
+  .season-card { cursor: pointer; text-align: center; transition: transform 0.2s; }
+  .season-card img { width: 180px; height: auto; border-radius: 10px; }
+</style>
+</head>
+<body style="opacity:0;">
+<script>
+window.addEventListener('load', () => { document.body.style.opacity = 1; });
+</script>
+
+<section class="banner">
+  <h1 class="banner-title">The Amazing World of Gumball</h1>
+  <p class="banner-description">
+    أهلاً بكم من جديد في إلمور، حيث قوانين الواقع مُجرد مُزحة، والحياة العائلية بعيدة عن المألوف...
+  </p>
+</section>
+
+<h2 style="margin-left:60px;">المواسم</h2>
+<section class="seasons-container">
+  <div class="season-card" data-go="season1.html">
+    <img src="https://iili.io/FZ3TP2V.jpg" alt="الموسم الأول" />
+    <div>الموسم الأول</div>
+  </div>
+  <div class="season-card" data-go="season2.html">
+    <img src="https://iili.io/FZ3TrEx.jpg" alt="الموسم الثاني" />
+    <div>الموسم الثاني</div>
+  </div>
+</section>
+
+<script>
+const seasons = document.querySelectorAll('.season-card');
+seasons.forEach(card => {
+  card.addEventListener('click', () => {
+    const go = card.getAttribute('data-go');
+    if(go){
+      document.body.style.opacity = 0;
+      setTimeout(() => { window.location.href = go; }, 500);
+    }
+  });
+});
+</script>
+</body>
+</html>

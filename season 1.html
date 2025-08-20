@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الموسم الأول</title>
+<style>
+  body { background:#121212; color:white; font-family:Arial,sans-serif; margin:0; padding:20px; transition: opacity 0.5s; opacity:0;}
+  h2 { text-align:center; margin-bottom:20px; }
+  .episodes { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; max-width:900px; margin:0 auto;}
+  .btn { display:block; background:#2a2a2a; color:#ddd; border:none; padding:14px 0; border-radius:8px; text-decoration:none; text-align:center; font-weight:bold; font-size:18px; transition:0.3s;}
+  .btn:hover { background:orange; color:#111; }
+  .search-box { text-align:center; margin-bottom:20px; }
+  .search-box input { padding:10px; border-radius:5px; border:none; width:100px; text-align:center; }
+  .search-box button { padding:10px 20px; border:none; border-radius:5px; background:orange; font-weight:bold; cursor:pointer; }
+  .search-box button:hover { background:#ff9900; }
+</style>
+</head>
+<body>
+<h2>الموسم الأول</h2>
+
+<div class="search-box">
+  <input type="number" id="episodeNumber" min="1" max="36" placeholder="رقم الحلقة">
+  <button onclick="playEpisode()">تشغيل</button>
+</div>
+
+<div class="episodes" id="episodesContainer"></div>
+
+<script>
+window.addEventListener('load', () => { document.body.style.opacity = 1; });
+
+const episodeLinks = [
+"https://vk.com/video1060594069_456239397?list=ln-CInzc14ZCxXK5niWZE",
+"https://vk.com/video1060594069_456239398?list=ln-JL1j3kZZGz5lGzz7cK",
+// تابع باقي الروابط...
+];
+
+const container = document.getElementById("episodesContainer");
+episodeLinks.forEach((link,index)=>{
+  const a = document.createElement("a");
+  a.className="btn"; a.href=link; a.target="_blank"; a.textContent=`حلقة ${index+1}`;
+  a.addEventListener('click', e=>{ e.preventDefault(); window.open(link,'_blank'); });
+  container.appendChild(a);
+});
+
+function playEpisode(){
+  const num=parseInt(document.getElementById("episodeNumber").value,10);
+  if(num>=1 && num<=episodeLinks.length){ window.open(episodeLinks[num-1],'_blank'); }
+  else{ alert("الرجاء إدخال رقم حلقة صحيح بين 1 و 36"); }
+}
+</script>
+</body>
+</html>
